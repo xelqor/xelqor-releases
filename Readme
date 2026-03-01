@@ -1,0 +1,141 @@
+# XELQOR Gaming Optimizer
+
+System optimization tool for competitive gaming on Windows. Applies recommended registry and system settings that may improve responsiveness and reduce background overhead. **No FPS or ping guarantees—results vary by hardware.**
+
+## Why XELQOR Gaming Optimizer?
+
+| Feature | XELQOR Gaming Optimizer | Generic "Game Booster" tools |
+|--------|------------------------|------------------------------|
+| **Honest messaging** | Clear disclaimers, no FPS promises | Often overpromise ("+50 FPS") |
+| **Transparency** | Open registry manifest, documented tweaks | Opaque; unclear what changes |
+| **Safety** | SAFE preset, Revert to Default, backups | Few safeguards |
+| **Anti-cheat aware** | Explicit notice for EAC/BattlEye/Vanguard | Rarely addressed |
+| **Professional UX** | Clean UI, status cards, FAQ, support bundle | Cluttered, no support path |
+
+## Features
+
+- **System optimization (persistent)**  
+  Presets: Competitive SAFE (~25 tweaks, free), Competitive SAFE Pro (~45+, PRO), Competitive EXTREME, Streaming. One-click **Apply competitive defaults** (SAFE + DNS Cloudflare).
+- **Quick Boost (temporary)**  
+  Pre-game cleanup: close suggested processes, clean temp/cache, free memory. Reversible.
+- **Game Session Mode (PRO)**  
+  Runtime optimizations while a game runs; reverts when the game closes.
+- **Registry Control Center (PRO)**  
+  Fine-tune 50+ documented tweaks by category (GPU, CPU, Network, Input, System, Security).
+- **Advanced options**  
+  DNS Cloudflare (1.1.1.1), HAGS toggle, security-related options (VBS/Mitigations—use with caution).
+- **Benchmarks**  
+  Before/after system snapshot comparison.
+
+## Requirements
+
+- **Windows 10/11** (64-bit)
+- **Python 3.8+** (for source run) or the compiled `.exe`
+- **Administrator privileges** recommended for full functionality (HKLM tweaks)
+
+## Installation
+
+### From source
+
+1. Clone or download this repository.
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Generate the registry manifest (required for Apply SAFE and Registry Control):
+   ```bash
+   python generate_registry_manifest.py
+   ```
+4. Run the app:
+   ```bash
+   python warzone_optimizer.py
+   ```
+   Or:
+   ```bash
+   python -m src.optimizer
+   ```
+
+### Build executable (Windows)
+
+1. Ensure Python 3.8+ and pip are installed.
+2. Run the build script:
+   ```bash
+   build_final.bat
+   ```
+   This script will:
+   - Create/use a virtual environment (`.venv312`)
+   - Install dependencies and PyInstaller
+   - Generate `registry_manifest.json` if missing
+   - Build `dist\XELQORGamingOptimizer.exe`
+3. Run the executable **as Administrator** (right-click → Run as administrator) for best results.
+
+## Usage
+
+1. **Run as Administrator** when possible (required for many tweaks).
+2. **Dashboard**  
+   - **Verify System** (optional) to see current status.  
+   - **Apply SAFE (Free)** for recommended safe optimizations.  
+   - **Apply competitive defaults (SAFE + DNS)** for one-click SAFE preset + Cloudflare DNS.  
+   - **Quick Boost** before launching a game (temporary cleanup).  
+   - **Start Game Session** (PRO) for runtime optimizations tied to the game process.
+3. **Advanced**  
+   - Presets (SAFE, Streaming, EXTREME), Registry Control Center, DNS Cloudflare, HAGS, security options.  
+   - **Revert to Default** restores system defaults.
+4. **Settings**  
+   - License (PRO), updates, **FAQ & Help**, support bundle export.
+
+### If Start menu or Windows Search stops working
+
+If you applied optimizations that disable Windows Search (e.g. “Competitive EXTREME” or Registry tweaks that turn off Search/Cortana), the Start button or search bar may stop working. Use the repair script:
+
+- Run **fix_start_and_search.bat** as Administrator (right-click → Run as administrator).  
+- It restores Search-related registry values and restarts the Windows Search service and Start menu process.  
+- A backup of the registry keys is created in `%TEMP%\fix_start_search_backup` before any change.
+
+## Project structure
+
+```
+├── warzone_optimizer.py      # Main entry point (launches GUI)
+├── generate_registry_manifest.py  # Generates registry_manifest.json (run before first use / before build)
+├── build_final.bat           # Build .exe with PyInstaller
+├── requirements.txt
+├── registry_manifest.json     # Generated; required for presets and Registry Control
+├── src/optimizer/
+│   ├── __main__.py           # Alternative entry: python -m src.optimizer
+│   ├── cli.py                # CLI interface
+│   ├── core/                 # Admin, presets, resources, system_status, licensing, etc.
+│   ├── gui/                  # Professional UI (professional_ui.py, theme, strings)
+│   └── modules/              # GPU, network, registry_control_center, etc.
+├── tools/                    # License generator, etc.
+└── tests/
+```
+
+## Logs and troubleshooting
+
+- **Log file:** When the app can write to the user directory, logs are stored in `%USERPROFILE%\.xelqor\logs\xelqor.log`. Run as Administrator for consistent log location; if that path is not writable, logging may fall back to console only.
+- **Config and data:** `%USERPROFILE%\.xelqor\` (config.json, logs/, and optional registry_manifest.json copy).
+- **"Manifest not found"**  
+  Run from project root: `python generate_registry_manifest.py`. When building the .exe, `build_final.bat` generates it automatically if missing.
+- **Permission errors**  
+  Run the app as Administrator (right-click executable → Run as administrator).
+- **FAQ & Help** (Settings tab) opens frequently asked questions and troubleshooting.
+- **Export Support Bundle** (Settings tab) creates a diagnostic package for support.
+
+## Legal
+
+- **Terms of Use** and **Privacy Policy** are shown at first run and linked from Settings → Terms / Privacy (and in the About dialog). Replace the placeholder URLs in the app with your published document links when ready.
+
+## Warnings
+
+- **Backups:** Registry changes use the app’s own backup/journal; for critical systems, consider a Windows Restore Point.
+- **Administrator:** Many optimizations require administrator privileges; some changes will not apply without them.
+- **Restart:** Some changes (e.g. HAGS, power plan) need a system restart to take effect.
+- **Security options:** Disabling VBS/Memory Integrity or CPU mitigations reduces security. Use only on gaming-dedicated PCs.
+
+## License
+
+Use at your own responsibility. See project license terms.
+
+## Version
+
+See `CHANGELOG.md` for version history. Package version: `src/optimizer/__init__.py` → `__version__`.
